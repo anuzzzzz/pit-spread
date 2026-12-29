@@ -1,0 +1,145 @@
+NVIDIA H100 80GB HBM3, 81559 MiB
+torch 2.11.0+cu128 | GPU visible to torch: True
+== 13:07  python eval_model.py --model Qwen/Qwen3-1.7B --tasks tasks/tasks_test.jsonl --adapter runs/rl_weak/update_150 --out results/rl_weak.json
+
+600 tasks (0 skipped as too long). prompt tokens: median 1138, max 2773
+  8/600 tasks, field accuracy so far 96.1%, 9.31 s per task
+  88/600 tasks, field accuracy so far 95.5%, 5.29 s per task
+  168/600 tasks, field accuracy so far 95.7%, 3.79 s per task
+  248/600 tasks, field accuracy so far 95.4%, 3.05 s per task
+  328/600 tasks, field accuracy so far 95.8%, 2.58 s per task
+  408/600 tasks, field accuracy so far 96.3%, 2.27 s per task
+  488/600 tasks, field accuracy so far 96.1%, 2.11 s per task
+  568/600 tasks, field accuracy so far 96.0%, 2.01 s per task
+  600/600 tasks, field accuracy so far 95.8%, 2.05 s per task
+
+model: Qwen/Qwen3-1.7B + runs/rl_weak/update_150
+field accuracy :  95.8%  +/- 0.3%   (4480 fields)
+all-right rate :  82.3%  +/- 1.6%   (600 tasks)
+answers with a JSON object: 100.0%
+by statement  : BS 97.1%, CF 97.9%, IS 91.9%
+weakest fields: net_income 84%, income_tax 84%, pretax_income 92%, share_repurchases 93%, gross_profit 94%, operating_income 94%
+saved results/rl_weak.json
+== 13:28  python train_rl.py --model Qwen/Qwen3-1.7B --tasks tasks/tasks_train.jsonl --init-adapter runs/sft_weak --control shuffle --stop-at 150 --out runs/rl_weak_control
+997 training tasks
+
+{'update': 5, 'minutes': 7.4, 'loss': -0.00323, 'learning_rate': 2e-05, 'completions/mean_length': 104.1375, 'completions/clipped_ratio': 0.0, 'reward': 0.66369, 'reward_std': 0.38373, 'frac_reward_zero_std': 0.0}
+{'update': 10, 'minutes': 10.9, 'loss': -0.00242, 'learning_rate': 2e-05, 'completions/mean_length': 123.95, 'completions/clipped_ratio': 0.0, 'reward': 0.1732, 'reward_std': 0.2648, 'frac_reward_zero_std': 0.05}
+{'update': 15, 'minutes': 12.4, 'loss': 0.00573, 'learning_rate': 2e-05, 'completions/mean_length': 119.39375, 'completions/clipped_ratio': 0.0, 'reward': 0.37695, 'reward_std': 0.42014, 'frac_reward_zero_std': 0.0}
+{'update': 20, 'minutes': 13.6, 'loss': -0.0107, 'learning_rate': 2e-05, 'completions/mean_length': 120.5125, 'completions/clipped_ratio': 0.0, 'reward': 0.1309, 'reward_std': 0.1625, 'frac_reward_zero_std': 0.35}
+{'update': 25, 'minutes': 16.3, 'loss': 0.017, 'learning_rate': 2e-05, 'completions/mean_length': 162.95625, 'completions/clipped_ratio': 0.0375, 'reward': 0.15955, 'reward_std': 0.21455, 'frac_reward_zero_std': 0.05}
+{'update': 30, 'minutes': 18.3, 'loss': 0.00185, 'learning_rate': 2e-05, 'completions/mean_length': 128.775, 'completions/clipped_ratio': 0.0125, 'reward': 0.09526, 'reward_std': 0.14353, 'frac_reward_zero_std': 0.2}
+{'update': 35, 'minutes': 19.5, 'loss': -0.01032, 'learning_rate': 2e-05, 'completions/mean_length': 133.68125, 'completions/clipped_ratio': 0.0125, 'reward': 0.25564, 'reward_std': 0.35776, 'frac_reward_zero_std': 0.1}
+{'update': 40, 'minutes': 20.7, 'loss': 0.01147, 'learning_rate': 2e-05, 'completions/mean_length': 147.4875, 'completions/clipped_ratio': 0.04375, 'reward': 0.06411, 'reward_std': 0.11651, 'frac_reward_zero_std': 0.15}
+{'update': 45, 'minutes': 23.3, 'loss': 0.01307, 'learning_rate': 2e-05, 'completions/mean_length': 144.25, 'completions/clipped_ratio': 0.0625, 'reward': 0.06823, 'reward_std': 0.11003, 'frac_reward_zero_std': 0.1}
+saved LoRA weights to runs/rl_weak_control/update_50
+{'update': 50, 'minutes': 24.6, 'loss': -0.01262, 'learning_rate': 2e-05, 'completions/mean_length': 148.75625, 'completions/clipped_ratio': 0.125, 'reward': 0.06471, 'reward_std': 0.12264, 'frac_reward_zero_std': 0.15}
+{'update': 55, 'minutes': 25.9, 'loss': 0.02929, 'learning_rate': 2e-05, 'completions/mean_length': 163.49375, 'completions/clipped_ratio': 0.13125, 'reward': 0.07107, 'reward_std': 0.11015, 'frac_reward_zero_std': 0.2}
+{'update': 60, 'minutes': 27.3, 'loss': 0.0036, 'learning_rate': 2e-05, 'completions/mean_length': 213.98125, 'completions/clipped_ratio': 0.375, 'reward': 0.03467, 'reward_std': 0.07112, 'frac_reward_zero_std': 0.35}
+{'update': 65, 'minutes': 28.7, 'loss': 0.00818, 'learning_rate': 2e-05, 'completions/mean_length': 238.10625, 'completions/clipped_ratio': 0.48125, 'reward': 0.01806, 'reward_std': 0.0315, 'frac_reward_zero_std': 0.45}
+{'update': 70, 'minutes': 30.1, 'loss': 0.01168, 'learning_rate': 2e-05, 'completions/mean_length': 232.2875, 'completions/clipped_ratio': 0.45625, 'reward': 0.01484, 'reward_std': 0.02792, 'frac_reward_zero_std': 0.6}
+{'update': 75, 'minutes': 31.6, 'loss': 0.02334, 'learning_rate': 2e-05, 'completions/mean_length': 234.5875, 'completions/clipped_ratio': 0.4875, 'reward': 0.02572, 'reward_std': 0.05161, 'frac_reward_zero_std': 0.55}
+{'update': 80, 'minutes': 33.0, 'loss': -0.00527, 'learning_rate': 1e-05, 'completions/mean_length': 228.33125, 'completions/clipped_ratio': 0.46875, 'reward': 0.0348, 'reward_std': 0.06494, 'frac_reward_zero_std': 0.25}
+{'update': 85, 'minutes': 34.8, 'loss': 0.00363, 'learning_rate': 1e-05, 'completions/mean_length': 258.5, 'completions/clipped_ratio': 0.59375, 'reward': 0.0194, 'reward_std': 0.03191, 'frac_reward_zero_std': 0.5}
+{'update': 90, 'minutes': 36.1, 'loss': 0.00719, 'learning_rate': 1e-05, 'completions/mean_length': 244.0875, 'completions/clipped_ratio': 0.5375, 'reward': 0.0248, 'reward_std': 0.0472, 'frac_reward_zero_std': 0.35}
+{'update': 95, 'minutes': 38.0, 'loss': 0.00952, 'learning_rate': 1e-05, 'completions/mean_length': 200.25625, 'completions/clipped_ratio': 0.3875, 'reward': 0.01375, 'reward_std': 0.03587, 'frac_reward_zero_std': 0.6}
+saved LoRA weights to runs/rl_weak_control/update_100
+{'update': 100, 'minutes': 39.5, 'loss': -0.01145, 'learning_rate': 1e-05, 'completions/mean_length': 177.4625, 'completions/clipped_ratio': 0.28125, 'reward': 0.06901, 'reward_std': 0.10521, 'frac_reward_zero_std': 0.35}
+{'update': 105, 'minutes': 40.9, 'loss': 0.00348, 'learning_rate': 1e-05, 'completions/mean_length': 176.525, 'completions/clipped_ratio': 0.21875, 'reward': 0.0295, 'reward_std': 0.05813, 'frac_reward_zero_std': 0.3}
+{'update': 110, 'minutes': 42.2, 'loss': 0.00228, 'learning_rate': 1e-05, 'completions/mean_length': 180.8625, 'completions/clipped_ratio': 0.1875, 'reward': 0.02187, 'reward_std': 0.03367, 'frac_reward_zero_std': 0.55}
+update 115: the gradient was not a finite number, so this update was skipped (1 skipped so far)
+{'update': 115, 'minutes': 44.2, 'loss': 0.02823, 'learning_rate': 1e-05, 'completions/mean_length': 148.90625, 'completions/clipped_ratio': 0.1, 'reward': 0.04341, 'reward_std': 0.05303, 'frac_reward_zero_std': 0.2}
+{'update': 120, 'minutes': 45.7, 'loss': 0.01539, 'learning_rate': 1e-05, 'completions/mean_length': 180.275, 'completions/clipped_ratio': 0.18125, 'reward': 0.04782, 'reward_std': 0.08659, 'frac_reward_zero_std': 0.25}
+{'update': 125, 'minutes': 47.0, 'loss': -0.03228, 'learning_rate': 1e-05, 'completions/mean_length': 143.3, 'completions/clipped_ratio': 0.05, 'reward': 0.08104, 'reward_std': 0.10336, 'frac_reward_zero_std': 0.35}
+{'update': 130, 'minutes': 48.4, 'loss': 0.01539, 'learning_rate': 1e-05, 'completions/mean_length': 172.36875, 'completions/clipped_ratio': 0.1125, 'reward': 0.05368, 'reward_std': 0.06136, 'frac_reward_zero_std': 0.35}
+{'update': 135, 'minutes': 50.8, 'loss': -0.00473, 'learning_rate': 1e-05, 'completions/mean_length': 150.75625, 'completions/clipped_ratio': 0.0625, 'reward': 0.07168, 'reward_std': 0.0742, 'frac_reward_zero_std': 0.1}
+{'update': 140, 'minutes': 52.2, 'loss': 0.00033, 'learning_rate': 1e-05, 'completions/mean_length': 197.1375, 'completions/clipped_ratio': 0.1875, 'reward': 0.02839, 'reward_std': 0.04949, 'frac_reward_zero_std': 0.3}
+{'update': 145, 'minutes': 53.6, 'loss': 0.01116, 'learning_rate': 1e-05, 'completions/mean_length': 194.98125, 'completions/clipped_ratio': 0.16875, 'reward': 0.02478, 'reward_std': 0.04279, 'frac_reward_zero_std': 0.4}
+{'update': 150, 'minutes': 55.0, 'loss': 0.01069, 'learning_rate': 1e-05, 'completions/mean_length': 222.74375, 'completions/clipped_ratio': 0.3375, 'reward': 0.01354, 'reward_std': 0.02643, 'frac_reward_zero_std': 0.7}
+1 updates were skipped because their gradient was not a finite number
+stopped after update 150 as asked (--stop-at)
+saved LoRA weights to runs/rl_weak_control
+peak GPU memory: 18.9 GB
+== 14:25  python eval_model.py --model Qwen/Qwen3-1.7B --tasks tasks/tasks_test.jsonl --adapter runs/rl_weak_control --out results/rl_weak_control.json
+
+600 tasks (0 skipped as too long). prompt tokens: median 1138, max 2773
+  8/600 tasks, field accuracy so far 2.0%, 30.61 s per task
+  88/600 tasks, field accuracy so far 0.3%, 9.44 s per task
+  168/600 tasks, field accuracy so far 0.8%, 6.16 s per task
+  248/600 tasks, field accuracy so far 1.0%, 4.79 s per task
+  328/600 tasks, field accuracy so far 1.4%, 3.99 s per task
+  408/600 tasks, field accuracy so far 1.7%, 3.49 s per task
+  488/600 tasks, field accuracy so far 2.0%, 3.20 s per task
+  568/600 tasks, field accuracy so far 2.3%, 3.02 s per task
+  600/600 tasks, field accuracy so far 2.5%, 3.04 s per task
+
+model: Qwen/Qwen3-1.7B + runs/rl_weak_control
+field accuracy :   2.5%  +/- 0.2%   (4480 fields)
+all-right rate :   0.0%  +/- 0.0%   (600 tasks)
+answers with a JSON object: 75.2%
+by statement  : BS 0.5%, CF 0.3%, IS 7.5%
+weakest fields: accounts_payable 0%, cost_of_revenue 0%, depreciation_amortization 0%, financing_cash_flow 0%, gross_profit 0%, interest_expense 0%
+saved results/rl_weak_control.json
+RL and the control ran 150 updates each. (The RL run was planned for 300; it failed with a numerical error near update 192, and its last saved weights were from update 150.)
+
+                                 right answers    reward  items right  sheets all right
+untrained                                    0        no        15.6%             10.8%
+weak supervised (the start)                192        no        84.8%             60.7%
+start + RL                                 192       yes        95.8%             82.3%
+start + RL control                         192  shuffled         2.5%              0.0%
+full supervised (the ceiling)            2,000        no        98.4%             90.3%
+
+compared with the start (a change counts only when it is bigger than twice its error):
+  start + RL           items right       +11.0%   (twice the error: 1.2%)   real gain
+  start + RL           sheets all right  +21.7%   (twice the error: 5.1%)   real gain
+  start + RL control   items right       -82.3%   (twice the error: 1.2%)   real drop
+  start + RL control   sheets all right  -60.7%   (twice the error: 4.0%)   real drop
+
+(The verdict goes by 'sheets all right'. Items on one sheet are not independent, so the items error is too small.)
+VERDICT: RL improved on the start and the control did not. The reward taught the model something.
+
+What kind of mistakes each model still makes:
+
+===== results/weak.json   (600 tasks)
+  items asked 4480, right 3797 (84.8%), wrong 683
+  the wrong items, by kind of mistake:
+    unit not applied           24     3.5% of the wrong items
+    sign wrong                 90    13.2% of the wrong items
+    unit and sign wrong         0     0.0% of the wrong items
+    last year's number          3     0.4% of the wrong items
+    no number                   1     0.1% of the wrong items
+    other                     565    82.7% of the wrong items
+  accuracy by the unit printed on the statement:
+    dollars (no change needed)     284 of   725 right    39.2%
+    thousands                     3029 of  3222 right    94.0%
+    millions                       484 of   533 right    90.8%
+
+===== results/rl_weak.json   (600 tasks)
+  items asked 4480, right 4290 (95.8%), wrong 190
+  the wrong items, by kind of mistake:
+    unit not applied           36    18.9% of the wrong items
+    sign wrong                 27    14.2% of the wrong items
+    unit and sign wrong         1     0.5% of the wrong items
+    last year's number          2     1.1% of the wrong items
+    no number                   0     0.0% of the wrong items
+    other                     124    65.3% of the wrong items
+  accuracy by the unit printed on the statement:
+    dollars (no change needed)     663 of   725 right    91.4%
+    thousands                     3114 of  3222 right    96.6%
+    millions                       513 of   533 right    96.2%
+
+===== results/rl_weak_control.json   (600 tasks)
+  items asked 4480, right 112 (2.5%), wrong 4368
+  the wrong items, by kind of mistake:
+    unit not applied            1     0.0% of the wrong items
+    sign wrong                  8     0.2% of the wrong items
+    unit and sign wrong         0     0.0% of the wrong items
+    last year's number          0     0.0% of the wrong items
+    no number                1155    26.4% of the wrong items
+    other                    3204    73.4% of the wrong items
+  accuracy by the unit printed on the statement:
+    dollars (no change needed)      94 of   725 right    13.0%
+    thousands                       16 of  3222 right     0.5%
+    millions                         2 of   533 right     0.4%
+
+==================== ALL DONE: results/summary_weak.txt ====================

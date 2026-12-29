@@ -1,0 +1,210 @@
+NVIDIA H100 80GB HBM3, 81559 MiB
+torch 2.11.0+cu128 | GPU visible to torch: True
+== 04:57  guard_test
+64 training tasks
+
+{'update': 1, 'minutes': 1.4, 'loss': 0.0, 'learning_rate': 2e-05, 'completions/mean_length': 88.21875, 'completions/clipped_ratio': 0.0, 'reward': 0.04167, 'reward_std': 0.07332, 'frac_reward_zero_std': 1.0}
+{'update': 2, 'minutes': 3.1, 'loss': 0.0, 'learning_rate': 2e-05, 'completions/mean_length': 113.375, 'completions/clipped_ratio': 0.0, 'reward': 0.04167, 'reward_std': 0.07332, 'frac_reward_zero_std': 1.0}
+{'update': 3, 'minutes': 4.9, 'loss': 0.0, 'learning_rate': 2e-05, 'completions/mean_length': 111.9375, 'completions/clipped_ratio': 0.0, 'reward': 0.25, 'reward_std': 0.43994, 'frac_reward_zero_std': 1.0}
+{'update': 4, 'minutes': 5.3, 'loss': 0.0, 'learning_rate': 2e-05, 'completions/mean_length': 93.46875, 'completions/clipped_ratio': 0.0, 'reward': 0.08333, 'reward_std': 0.14665, 'frac_reward_zero_std': 1.0}
+signal check at update 4: in 100% of tasks every answer got the same score (mean reward 0.10) -> NO SIGNAL, stopping
+STOP: no learning signal, so this run was ended early and no weights were saved to runs/weak/guard_test.
+The model gives equally good answers every time it is asked the same task, so RL has nothing
+to compare. Start RL from weights that are right only some of the time (--init-adapter).
+guard test OK: the run stopped itself after 4 updates.
+== 05:03  python train_sft.py --model Qwen/Qwen3-1.7B --tasks tasks/tasks_train.jsonl --max-tasks 32 --out runs/weak/sft_32
+32 training tasks, end-of-turn text '<|im_end|>'
+
+trainable params: 17,432,576 || all params: 1,738,007,552 || trainable%: 1.0030
+{'update': 2, 'of': 2, 'loss': 0.3114, 'minutes': 0.2}
+saved LoRA weights to runs/weak/sft_32
+== 05:04  python train_rl.py --model Qwen/Qwen3-1.7B --tasks tasks/tasks_train.jsonl --init-adapter runs/weak/sft_32 --steps 8 --log-every 1 --save-every 0 --flat-check-at 0 --out runs/weak/probe_32
+997 training tasks
+
+{'update': 1, 'minutes': 1.3, 'loss': 0.0, 'learning_rate': 2e-05, 'completions/mean_length': 87.0625, 'completions/clipped_ratio': 0.0, 'reward': 0.08125, 'reward_std': 0.08684, 'frac_reward_zero_std': 1.0}
+{'update': 2, 'minutes': 2.3, 'loss': 0.0, 'learning_rate': 2e-05, 'completions/mean_length': 69.625, 'completions/clipped_ratio': 0.0, 'reward': 0.13988, 'reward_std': 0.09147, 'frac_reward_zero_std': 1.0}
+{'update': 3, 'minutes': 3.3, 'loss': 0.0, 'learning_rate': 2e-05, 'completions/mean_length': 68.09375, 'completions/clipped_ratio': 0.0, 'reward': 0.04167, 'reward_std': 0.07332, 'frac_reward_zero_std': 1.0}
+{'update': 4, 'minutes': 4.3, 'loss': 0.0, 'learning_rate': 1e-05, 'completions/mean_length': 77.625, 'completions/clipped_ratio': 0.0, 'reward': 0.32976, 'reward_std': 0.29634, 'frac_reward_zero_std': 1.0}
+{'update': 5, 'minutes': 5.3, 'loss': 0.0, 'learning_rate': 1e-05, 'completions/mean_length': 84.625, 'completions/clipped_ratio': 0.0, 'reward': 0.29167, 'reward_std': 0.32517, 'frac_reward_zero_std': 1.0}
+{'update': 6, 'minutes': 5.6, 'loss': 0.0, 'learning_rate': 1e-05, 'completions/mean_length': 86.125, 'completions/clipped_ratio': 0.0, 'reward': 0.03571, 'reward_std': 0.06285, 'frac_reward_zero_std': 1.0}
+{'update': 7, 'minutes': 6.5, 'loss': 0.0, 'learning_rate': 1e-05, 'completions/mean_length': 66.75, 'completions/clipped_ratio': 0.0, 'reward': 0.5, 'reward_std': 0.508, 'frac_reward_zero_std': 1.0}
+{'update': 8, 'minutes': 6.8, 'loss': 0.0, 'learning_rate': 0.0, 'completions/mean_length': 79.25, 'completions/clipped_ratio': 0.0, 'reward': 0.28125, 'reward_std': 0.34241, 'frac_reward_zero_std': 1.0}
+saved LoRA weights to runs/weak/probe_32
+peak GPU memory: 17.2 GB
+== 05:11  python train_sft.py --model Qwen/Qwen3-1.7B --tasks tasks/tasks_train.jsonl --max-tasks 48 --out runs/weak/sft_48
+48 training tasks, end-of-turn text '<|im_end|>'
+
+trainable params: 17,432,576 || all params: 1,738,007,552 || trainable%: 1.0030
+{'update': 3, 'of': 3, 'loss': 0.3111, 'minutes': 0.3}
+saved LoRA weights to runs/weak/sft_48
+== 05:12  python train_rl.py --model Qwen/Qwen3-1.7B --tasks tasks/tasks_train.jsonl --init-adapter runs/weak/sft_48 --steps 8 --log-every 1 --save-every 0 --flat-check-at 0 --out runs/weak/probe_48
+997 training tasks
+
+{'update': 1, 'minutes': 1.3, 'loss': 0.0, 'learning_rate': 2e-05, 'completions/mean_length': 86.25, 'completions/clipped_ratio': 0.0, 'reward': 0.08125, 'reward_std': 0.08684, 'frac_reward_zero_std': 1.0}
+{'update': 2, 'minutes': 2.3, 'loss': 0.0, 'learning_rate': 2e-05, 'completions/mean_length': 71.6875, 'completions/clipped_ratio': 0.0, 'reward': 0.13988, 'reward_std': 0.09147, 'frac_reward_zero_std': 1.0}
+{'update': 3, 'minutes': 3.3, 'loss': 0.0, 'learning_rate': 2e-05, 'completions/mean_length': 67.96875, 'completions/clipped_ratio': 0.0, 'reward': 0.04167, 'reward_std': 0.07332, 'frac_reward_zero_std': 1.0}
+{'update': 4, 'minutes': 4.4, 'loss': 0.0, 'learning_rate': 1e-05, 'completions/mean_length': 77.25, 'completions/clipped_ratio': 0.0, 'reward': 0.37143, 'reward_std': 0.36947, 'frac_reward_zero_std': 1.0}
+{'update': 5, 'minutes': 5.2, 'loss': -0.00092, 'learning_rate': 1e-05, 'completions/mean_length': 84.21875, 'completions/clipped_ratio': 0.0, 'reward': 0.29167, 'reward_std': 0.33867, 'frac_reward_zero_std': 0.5}
+{'update': 6, 'minutes': 5.7, 'loss': -0.01767, 'learning_rate': 1e-05, 'completions/mean_length': 87.125, 'completions/clipped_ratio': 0.0, 'reward': 0.07589, 'reward_std': 0.19535, 'frac_reward_zero_std': 0.75}
+{'update': 7, 'minutes': 6.6, 'loss': 0.0, 'learning_rate': 1e-05, 'completions/mean_length': 66.75, 'completions/clipped_ratio': 0.0, 'reward': 0.5, 'reward_std': 0.508, 'frac_reward_zero_std': 1.0}
+{'update': 8, 'minutes': 6.9, 'loss': 0.0, 'learning_rate': 0.0, 'completions/mean_length': 79.53125, 'completions/clipped_ratio': 0.0, 'reward': 0.28125, 'reward_std': 0.34241, 'frac_reward_zero_std': 1.0}
+saved LoRA weights to runs/weak/probe_48
+peak GPU memory: 17.2 GB
+== 05:19  python train_sft.py --model Qwen/Qwen3-1.7B --tasks tasks/tasks_train.jsonl --max-tasks 64 --out runs/weak/sft_64
+64 training tasks, end-of-turn text '<|im_end|>'
+
+trainable params: 17,432,576 || all params: 1,738,007,552 || trainable%: 1.0030
+{'update': 4, 'of': 4, 'loss': 0.2776, 'minutes': 0.4}
+saved LoRA weights to runs/weak/sft_64
+== 05:21  python train_rl.py --model Qwen/Qwen3-1.7B --tasks tasks/tasks_train.jsonl --init-adapter runs/weak/sft_64 --steps 8 --log-every 1 --save-every 0 --flat-check-at 0 --out runs/weak/probe_64
+997 training tasks
+
+{'update': 1, 'minutes': 1.3, 'loss': 0.0, 'learning_rate': 2e-05, 'completions/mean_length': 86.25, 'completions/clipped_ratio': 0.0, 'reward': 0.08125, 'reward_std': 0.08684, 'frac_reward_zero_std': 1.0}
+{'update': 2, 'minutes': 2.3, 'loss': 0.0, 'learning_rate': 2e-05, 'completions/mean_length': 74.75, 'completions/clipped_ratio': 0.0, 'reward': 0.13988, 'reward_std': 0.09147, 'frac_reward_zero_std': 1.0}
+{'update': 3, 'minutes': 3.7, 'loss': -0.04643, 'learning_rate': 2e-05, 'completions/mean_length': 69.9375, 'completions/clipped_ratio': 0.0, 'reward': 0.06845, 'reward_std': 0.16134, 'frac_reward_zero_std': 0.75}
+{'update': 4, 'minutes': 5.0, 'loss': -0.04613, 'learning_rate': 1e-05, 'completions/mean_length': 79.0, 'completions/clipped_ratio': 0.0, 'reward': 0.41607, 'reward_std': 0.3825, 'frac_reward_zero_std': 0.75}
+{'update': 5, 'minutes': 6.1, 'loss': -0.03036, 'learning_rate': 1e-05, 'completions/mean_length': 102.25, 'completions/clipped_ratio': 0.0, 'reward': 0.51042, 'reward_std': 0.41248, 'frac_reward_zero_std': 0.5}
+{'update': 6, 'minutes': 6.6, 'loss': -0.02719, 'learning_rate': 1e-05, 'completions/mean_length': 91.0, 'completions/clipped_ratio': 0.0, 'reward': 0.23823, 'reward_std': 0.38786, 'frac_reward_zero_std': 0.5}
+{'update': 7, 'minutes': 7.5, 'loss': 0.0, 'learning_rate': 1e-05, 'completions/mean_length': 66.75, 'completions/clipped_ratio': 0.0, 'reward': 0.5, 'reward_std': 0.508, 'frac_reward_zero_std': 1.0}
+{'update': 8, 'minutes': 7.9, 'loss': -0.01342, 'learning_rate': 0.0, 'completions/mean_length': 90.5, 'completions/clipped_ratio': 0.0, 'reward': 0.55859, 'reward_std': 0.43335, 'frac_reward_zero_std': 0.5}
+saved LoRA weights to runs/weak/probe_64
+peak GPU memory: 17.2 GB
+== 05:29  python train_sft.py --model Qwen/Qwen3-1.7B --tasks tasks/tasks_train.jsonl --max-tasks 96 --out runs/weak/sft_96
+96 training tasks, end-of-turn text '<|im_end|>'
+
+trainable params: 17,432,576 || all params: 1,738,007,552 || trainable%: 1.0030
+{'update': 6, 'of': 6, 'loss': 0.198, 'minutes': 0.6}
+saved LoRA weights to runs/weak/sft_96
+== 05:30  python train_rl.py --model Qwen/Qwen3-1.7B --tasks tasks/tasks_train.jsonl --init-adapter runs/weak/sft_96 --steps 8 --log-every 1 --save-every 0 --flat-check-at 0 --out runs/weak/probe_96
+997 training tasks
+
+{'update': 1, 'minutes': 1.6, 'loss': -0.04946, 'learning_rate': 2e-05, 'completions/mean_length': 98.25, 'completions/clipped_ratio': 0.0, 'reward': 0.46875, 'reward_std': 0.47836, 'frac_reward_zero_std': 0.75}
+{'update': 2, 'minutes': 2.9, 'loss': 0.00037, 'learning_rate': 2e-05, 'completions/mean_length': 90.40625, 'completions/clipped_ratio': 0.0, 'reward': 0.95015, 'reward_std': 0.0701, 'frac_reward_zero_std': 0.5}
+{'update': 3, 'minutes': 4.3, 'loss': -0.01734, 'learning_rate': 2e-05, 'completions/mean_length': 87.5625, 'completions/clipped_ratio': 0.0, 'reward': 0.81845, 'reward_std': 0.32896, 'frac_reward_zero_std': 0.5}
+{'update': 4, 'minutes': 5.6, 'loss': 0.01421, 'learning_rate': 1e-05, 'completions/mean_length': 92.84375, 'completions/clipped_ratio': 0.0, 'reward': 0.88542, 'reward_std': 0.26099, 'frac_reward_zero_std': 0.5}
+{'update': 5, 'minutes': 6.7, 'loss': 0.00642, 'learning_rate': 1e-05, 'completions/mean_length': 119.46875, 'completions/clipped_ratio': 0.0, 'reward': 0.59062, 'reward_std': 0.38365, 'frac_reward_zero_std': 0.25}
+{'update': 6, 'minutes': 6.9, 'loss': 0.0, 'learning_rate': 1e-05, 'completions/mean_length': 108.5, 'completions/clipped_ratio': 0.0, 'reward': 0.94156, 'reward_std': 0.06224, 'frac_reward_zero_std': 1.0}
+{'update': 7, 'minutes': 8.0, 'loss': 0.0, 'learning_rate': 1e-05, 'completions/mean_length': 75.59375, 'completions/clipped_ratio': 0.0, 'reward': 1.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0}
+{'update': 8, 'minutes': 8.2, 'loss': 0.01286, 'learning_rate': 0.0, 'completions/mean_length': 100.15625, 'completions/clipped_ratio': 0.0, 'reward': 0.85826, 'reward_std': 0.24614, 'frac_reward_zero_std': 0.5}
+saved LoRA weights to runs/weak/probe_96
+peak GPU memory: 17.2 GB
+== 05:39  python train_sft.py --model Qwen/Qwen3-1.7B --tasks tasks/tasks_train.jsonl --max-tasks 128 --out runs/weak/sft_128
+128 training tasks, end-of-turn text '<|im_end|>'
+
+trainable params: 17,432,576 || all params: 1,738,007,552 || trainable%: 1.0030
+{'update': 8, 'of': 8, 'loss': 0.1546, 'minutes': 0.9}
+saved LoRA weights to runs/weak/sft_128
+== 05:41  python train_rl.py --model Qwen/Qwen3-1.7B --tasks tasks/tasks_train.jsonl --init-adapter runs/weak/sft_128 --steps 8 --log-every 1 --save-every 0 --flat-check-at 0 --out runs/weak/probe_128
+997 training tasks
+
+{'update': 1, 'minutes': 1.6, 'loss': 0.01572, 'learning_rate': 2e-05, 'completions/mean_length': 107.0625, 'completions/clipped_ratio': 0.0, 'reward': 0.6875, 'reward_std': 0.42805, 'frac_reward_zero_std': 0.5}
+{'update': 2, 'minutes': 2.9, 'loss': 0.00151, 'learning_rate': 2e-05, 'completions/mean_length': 90.5, 'completions/clipped_ratio': 0.0, 'reward': 0.94122, 'reward_std': 0.08091, 'frac_reward_zero_std': 0.5}
+{'update': 3, 'minutes': 4.3, 'loss': 0.0, 'learning_rate': 2e-05, 'completions/mean_length': 90.5, 'completions/clipped_ratio': 0.0, 'reward': 0.91146, 'reward_std': 0.15831, 'frac_reward_zero_std': 0.75}
+{'update': 4, 'minutes': 5.6, 'loss': 0.01102, 'learning_rate': 1e-05, 'completions/mean_length': 96.25, 'completions/clipped_ratio': 0.0, 'reward': 0.78199, 'reward_std': 0.33618, 'frac_reward_zero_std': 0.25}
+{'update': 5, 'minutes': 6.7, 'loss': 0.01674, 'learning_rate': 1e-05, 'completions/mean_length': 116.9375, 'completions/clipped_ratio': 0.0, 'reward': 0.73229, 'reward_std': 0.27192, 'frac_reward_zero_std': 0.0}
+{'update': 6, 'minutes': 6.9, 'loss': -0.00038, 'learning_rate': 1e-05, 'completions/mean_length': 108.6875, 'completions/clipped_ratio': 0.0, 'reward': 0.95292, 'reward_std': 0.06766, 'frac_reward_zero_std': 0.75}
+{'update': 7, 'minutes': 8.0, 'loss': 0.0, 'learning_rate': 1e-05, 'completions/mean_length': 75.75, 'completions/clipped_ratio': 0.0, 'reward': 1.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0}
+{'update': 8, 'minutes': 8.2, 'loss': 0.01447, 'learning_rate': 0.0, 'completions/mean_length': 98.9375, 'completions/clipped_ratio': 0.0, 'reward': 0.90179, 'reward_std': 0.20666, 'frac_reward_zero_std': 0.75}
+saved LoRA weights to runs/weak/probe_128
+peak GPU memory: 17.2 GB
+== 05:49  python train_sft.py --model Qwen/Qwen3-1.7B --tasks tasks/tasks_train.jsonl --max-tasks 192 --out runs/weak/sft_192
+192 training tasks, end-of-turn text '<|im_end|>'
+
+trainable params: 17,432,576 || all params: 1,738,007,552 || trainable%: 1.0030
+{'update': 10, 'of': 12, 'loss': 0.1402, 'minutes': 1.1}
+{'update': 12, 'of': 12, 'loss': 0.0167, 'minutes': 1.3}
+saved LoRA weights to runs/weak/sft_192
+== 05:51  python train_rl.py --model Qwen/Qwen3-1.7B --tasks tasks/tasks_train.jsonl --init-adapter runs/weak/sft_192 --steps 8 --log-every 1 --save-every 0 --flat-check-at 0 --out runs/weak/probe_192
+997 training tasks
+
+{'update': 1, 'minutes': 1.6, 'loss': -0.0067, 'learning_rate': 2e-05, 'completions/mean_length': 112.5, 'completions/clipped_ratio': 0.0, 'reward': 0.67656, 'reward_std': 0.38916, 'frac_reward_zero_std': 0.0}
+{'update': 2, 'minutes': 3.0, 'loss': 0.00339, 'learning_rate': 2e-05, 'completions/mean_length': 90.71875, 'completions/clipped_ratio': 0.0, 'reward': 0.92411, 'reward_std': 0.10253, 'frac_reward_zero_std': 0.75}
+{'update': 3, 'minutes': 4.3, 'loss': 0.00168, 'learning_rate': 2e-05, 'completions/mean_length': 90.59375, 'completions/clipped_ratio': 0.0, 'reward': 0.89167, 'reward_std': 0.16396, 'frac_reward_zero_std': 0.75}
+{'update': 4, 'minutes': 5.7, 'loss': 0.00156, 'learning_rate': 1e-05, 'completions/mean_length': 96.875, 'completions/clipped_ratio': 0.0, 'reward': 0.77827, 'reward_std': 0.36116, 'frac_reward_zero_std': 0.75}
+{'update': 5, 'minutes': 6.8, 'loss': 0.00757, 'learning_rate': 1e-05, 'completions/mean_length': 120.875, 'completions/clipped_ratio': 0.0, 'reward': 0.60208, 'reward_std': 0.37986, 'frac_reward_zero_std': 0.25}
+{'update': 6, 'minutes': 7.0, 'loss': 0.0, 'learning_rate': 1e-05, 'completions/mean_length': 108.75, 'completions/clipped_ratio': 0.0, 'reward': 0.94917, 'reward_std': 0.08281, 'frac_reward_zero_std': 0.25}
+{'update': 7, 'minutes': 8.1, 'loss': 0.00937, 'learning_rate': 1e-05, 'completions/mean_length': 80.125, 'completions/clipped_ratio': 0.0, 'reward': 0.60417, 'reward_std': 0.44349, 'frac_reward_zero_std': 0.75}
+{'update': 8, 'minutes': 8.2, 'loss': 0.01424, 'learning_rate': 0.0, 'completions/mean_length': 102.5625, 'completions/clipped_ratio': 0.0, 'reward': 0.78571, 'reward_std': 0.38401, 'frac_reward_zero_std': 0.75}
+saved LoRA weights to runs/weak/probe_192
+peak GPU memory: 17.2 GB
+
+candidate starts (each: a short supervised run on N tasks, then a few RL updates to measure it)
+  N right answers   mean reward   tasks where all 8 answers scored the same
+               32          0.21       100%
+               48          0.22        91%
+               64          0.31        75%
+               96          0.81        62%
+              128          0.86        56%
+              192          0.78        53%   <- chosen
+  (the untrained model, for comparison: reward about 0.20, same score in about 97% of tasks)
+
+chosen start: 192 right answers. Its answers differ in 47% of tasks, so RL has something to compare.
+== 06:00  copy_start
+== 06:00  python eval_model.py --model Qwen/Qwen3-1.7B --tasks tasks/tasks_test.jsonl --adapter runs/sft_weak --out results/weak.json
+
+600 tasks (0 skipped as too long). prompt tokens: median 1138, max 2773
+  8/600 tasks, field accuracy so far 82.4%, 9.15 s per task
+  88/600 tasks, field accuracy so far 89.9%, 5.29 s per task
+  168/600 tasks, field accuracy so far 89.9%, 3.80 s per task
+  248/600 tasks, field accuracy so far 88.5%, 3.06 s per task
+  328/600 tasks, field accuracy so far 87.1%, 2.59 s per task
+  408/600 tasks, field accuracy so far 87.5%, 2.29 s per task
+  488/600 tasks, field accuracy so far 86.7%, 2.12 s per task
+  568/600 tasks, field accuracy so far 85.2%, 2.03 s per task
+  600/600 tasks, field accuracy so far 84.8%, 2.06 s per task
+
+model: Qwen/Qwen3-1.7B + runs/sft_weak
+field accuracy :  84.8%  +/- 0.5%   (4480 fields)
+all-right rate :  60.7%  +/- 2.0%   (600 tasks)
+answers with a JSON object: 100.0%
+by statement  : BS 85.1%, CF 91.9%, IS 77.8%
+weakest fields: net_income 62%, income_tax 67%, shareholders_equity 72%, retained_earnings 77%, operating_income 78%, gross_profit 78%
+saved results/weak.json
+== 06:21  python train_rl.py --model Qwen/Qwen3-1.7B --tasks tasks/tasks_train.jsonl --init-adapter runs/sft_weak --out runs/rl_weak
+997 training tasks
+
+{'update': 5, 'minutes': 6.9, 'loss': 0.00263, 'learning_rate': 2e-05, 'completions/mean_length': 102.16875, 'completions/clipped_ratio': 0.0, 'reward': 0.78213, 'reward_std': 0.2977, 'frac_reward_zero_std': 0.45}
+{'update': 10, 'minutes': 9.9, 'loss': 0.00347, 'learning_rate': 2e-05, 'completions/mean_length': 109.43125, 'completions/clipped_ratio': 0.0, 'reward': 0.86938, 'reward_std': 0.18218, 'frac_reward_zero_std': 0.75}
+{'update': 15, 'minutes': 11.4, 'loss': 0.00532, 'learning_rate': 2e-05, 'completions/mean_length': 111.04375, 'completions/clipped_ratio': 0.0, 'reward': 0.79898, 'reward_std': 0.25259, 'frac_reward_zero_std': 0.65}
+{'update': 20, 'minutes': 12.6, 'loss': 0.00511, 'learning_rate': 2e-05, 'completions/mean_length': 102.30625, 'completions/clipped_ratio': 0.0, 'reward': 0.82165, 'reward_std': 0.27964, 'frac_reward_zero_std': 0.65}
+{'update': 25, 'minutes': 14.6, 'loss': -0.00859, 'learning_rate': 2e-05, 'completions/mean_length': 128.05, 'completions/clipped_ratio': 0.0, 'reward': 0.8633, 'reward_std': 0.2138, 'frac_reward_zero_std': 0.75}
+{'update': 30, 'minutes': 16.6, 'loss': -0.01185, 'learning_rate': 2e-05, 'completions/mean_length': 104.55, 'completions/clipped_ratio': 0.0, 'reward': 0.88978, 'reward_std': 0.16, 'frac_reward_zero_std': 0.7}
+signal check at update 30: in 66% of tasks every answer got the same score (mean reward 0.84) -> ok, carrying on
+{'update': 35, 'minutes': 17.7, 'loss': -0.0045, 'learning_rate': 2e-05, 'completions/mean_length': 116.30625, 'completions/clipped_ratio': 0.0, 'reward': 0.84663, 'reward_std': 0.22874, 'frac_reward_zero_std': 0.6}
+{'update': 40, 'minutes': 18.6, 'loss': -0.00333, 'learning_rate': 2e-05, 'completions/mean_length': 117.63125, 'completions/clipped_ratio': 0.0, 'reward': 0.97307, 'reward_std': 0.05244, 'frac_reward_zero_std': 0.85}
+{'update': 45, 'minutes': 20.2, 'loss': 0.00148, 'learning_rate': 2e-05, 'completions/mean_length': 111.71875, 'completions/clipped_ratio': 0.0, 'reward': 0.95841, 'reward_std': 0.08601, 'frac_reward_zero_std': 0.8}
+saved LoRA weights to runs/rl_weak/update_50
+{'update': 50, 'minutes': 21.1, 'loss': 0.00229, 'learning_rate': 2e-05, 'completions/mean_length': 109.175, 'completions/clipped_ratio': 0.0, 'reward': 0.90696, 'reward_std': 0.16933, 'frac_reward_zero_std': 0.95}
+{'update': 55, 'minutes': 22.1, 'loss': -0.00265, 'learning_rate': 2e-05, 'completions/mean_length': 111.49375, 'completions/clipped_ratio': 0.0, 'reward': 0.89833, 'reward_std': 0.13237, 'frac_reward_zero_std': 0.85}
+{'update': 60, 'minutes': 23.0, 'loss': 0.00289, 'learning_rate': 2e-05, 'completions/mean_length': 114.55625, 'completions/clipped_ratio': 0.0, 'reward': 0.91135, 'reward_std': 0.14081, 'frac_reward_zero_std': 0.8}
+{'update': 65, 'minutes': 24.0, 'loss': -0.00243, 'learning_rate': 2e-05, 'completions/mean_length': 120.39375, 'completions/clipped_ratio': 0.0, 'reward': 0.88967, 'reward_std': 0.15433, 'frac_reward_zero_std': 0.85}
+{'update': 70, 'minutes': 25.0, 'loss': -0.00295, 'learning_rate': 2e-05, 'completions/mean_length': 114.75, 'completions/clipped_ratio': 0.0, 'reward': 0.96332, 'reward_std': 0.06888, 'frac_reward_zero_std': 0.9}
+{'update': 75, 'minutes': 25.9, 'loss': -0.00069, 'learning_rate': 2e-05, 'completions/mean_length': 119.35625, 'completions/clipped_ratio': 0.0, 'reward': 0.954, 'reward_std': 0.08606, 'frac_reward_zero_std': 0.75}
+{'update': 80, 'minutes': 26.9, 'loss': -0.00087, 'learning_rate': 1e-05, 'completions/mean_length': 110.5, 'completions/clipped_ratio': 0.0, 'reward': 0.98322, 'reward_std': 0.07119, 'frac_reward_zero_std': 0.8}
+{'update': 85, 'minutes': 28.6, 'loss': 0.00081, 'learning_rate': 1e-05, 'completions/mean_length': 125.8875, 'completions/clipped_ratio': 0.0, 'reward': 0.97177, 'reward_std': 0.05655, 'frac_reward_zero_std': 0.8}
+{'update': 90, 'minutes': 29.5, 'loss': -0.00272, 'learning_rate': 1e-05, 'completions/mean_length': 119.39375, 'completions/clipped_ratio': 0.0, 'reward': 0.99141, 'reward_std': 0.04592, 'frac_reward_zero_std': 0.85}
+{'update': 95, 'minutes': 30.9, 'loss': 0.00399, 'learning_rate': 1e-05, 'completions/mean_length': 98.65, 'completions/clipped_ratio': 0.0, 'reward': 0.98075, 'reward_std': 0.06242, 'frac_reward_zero_std': 0.8}
+saved LoRA weights to runs/rl_weak/update_100
+{'update': 100, 'minutes': 31.9, 'loss': 0.00024, 'learning_rate': 1e-05, 'completions/mean_length': 102.05, 'completions/clipped_ratio': 0.0, 'reward': 0.89679, 'reward_std': 0.1577, 'frac_reward_zero_std': 0.95}
+{'update': 105, 'minutes': 32.9, 'loss': -0.0, 'learning_rate': 1e-05, 'completions/mean_length': 109.20625, 'completions/clipped_ratio': 0.0, 'reward': 0.96983, 'reward_std': 0.05339, 'frac_reward_zero_std': 0.9}
+{'update': 110, 'minutes': 33.9, 'loss': -0.00085, 'learning_rate': 1e-05, 'completions/mean_length': 120.5875, 'completions/clipped_ratio': 0.0, 'reward': 0.97357, 'reward_std': 0.04695, 'frac_reward_zero_std': 0.65}
+{'update': 115, 'minutes': 35.0, 'loss': 0.00349, 'learning_rate': 1e-05, 'completions/mean_length': 106.5625, 'completions/clipped_ratio': 0.0, 'reward': 0.96057, 'reward_std': 0.0927, 'frac_reward_zero_std': 0.85}
+{'update': 120, 'minutes': 36.0, 'loss': 0.00172, 'learning_rate': 1e-05, 'completions/mean_length': 122.11875, 'completions/clipped_ratio': 0.0, 'reward': 0.9425, 'reward_std': 0.11422, 'frac_reward_zero_std': 0.85}
+{'update': 125, 'minutes': 37.0, 'loss': -0.00842, 'learning_rate': 1e-05, 'completions/mean_length': 104.0625, 'completions/clipped_ratio': 0.0, 'reward': 0.93583, 'reward_std': 0.15785, 'frac_reward_zero_std': 0.75}
+{'update': 130, 'minutes': 37.9, 'loss': -0.00379, 'learning_rate': 1e-05, 'completions/mean_length': 115.66875, 'completions/clipped_ratio': 0.0, 'reward': 0.91146, 'reward_std': 0.15447, 'frac_reward_zero_std': 0.7}
+{'update': 135, 'minutes': 40.1, 'loss': -0.00019, 'learning_rate': 1e-05, 'completions/mean_length': 107.725, 'completions/clipped_ratio': 0.0, 'reward': 0.92131, 'reward_std': 0.12239, 'frac_reward_zero_std': 0.9}
+{'update': 140, 'minutes': 41.1, 'loss': -0.00065, 'learning_rate': 1e-05, 'completions/mean_length': 125.50625, 'completions/clipped_ratio': 0.0, 'reward': 0.98125, 'reward_std': 0.038, 'frac_reward_zero_std': 0.95}
+{'update': 145, 'minutes': 42.1, 'loss': 0.0, 'learning_rate': 1e-05, 'completions/mean_length': 124.79375, 'completions/clipped_ratio': 0.0, 'reward': 0.96771, 'reward_std': 0.04677, 'frac_reward_zero_std': 0.95}
+saved LoRA weights to runs/rl_weak/update_150
+{'update': 150, 'minutes': 43.1, 'loss': 0.00188, 'learning_rate': 1e-05, 'completions/mean_length': 121.6875, 'completions/clipped_ratio': 0.0, 'reward': 0.86261, 'reward_std': 0.16213, 'frac_reward_zero_std': 0.85}
+{'update': 155, 'minutes': 44.0, 'loss': 0.00064, 'learning_rate': 1e-05, 'completions/mean_length': 109.7625, 'completions/clipped_ratio': 0.0, 'reward': 0.99, 'reward_std': 0.02115, 'frac_reward_zero_std': 0.9}
+{'update': 160, 'minutes': 45.0, 'loss': -0.00283, 'learning_rate': 1e-05, 'completions/mean_length': 111.69375, 'completions/clipped_ratio': 0.0, 'reward': 0.94705, 'reward_std': 0.11062, 'frac_reward_zero_std': 0.85}
+{'update': 165, 'minutes': 46.0, 'loss': -0.00419, 'learning_rate': 1e-05, 'completions/mean_length': 113.4125, 'completions/clipped_ratio': 0.0, 'reward': 0.93907, 'reward_std': 0.13689, 'frac_reward_zero_std': 0.8}
+{'update': 170, 'minutes': 46.9, 'loss': -0.0011, 'learning_rate': 1e-05, 'completions/mean_length': 116.63125, 'completions/clipped_ratio': 0.0, 'reward': 0.94643, 'reward_std': 0.09086, 'frac_reward_zero_std': 0.85}
+{'update': 175, 'minutes': 48.0, 'loss': -0.00079, 'learning_rate': 1e-05, 'completions/mean_length': 128.85, 'completions/clipped_ratio': 0.0, 'reward': 0.98625, 'reward_std': 0.02603, 'frac_reward_zero_std': 0.95}
+{'update': 180, 'minutes': 48.9, 'loss': -0.0, 'learning_rate': 1e-05, 'completions/mean_length': 126.78125, 'completions/clipped_ratio': 0.0, 'reward': 0.99147, 'reward_std': 0.01803, 'frac_reward_zero_std': 0.95}
+{'update': 185, 'minutes': 49.9, 'loss': 0.0, 'learning_rate': 1e-05, 'completions/mean_length': 116.45, 'completions/clipped_ratio': 0.0, 'reward': 0.98286, 'reward_std': 0.01789, 'frac_reward_zero_std': 1.0}
+{'update': 190, 'minutes': 50.8, 'loss': -0.00392, 'learning_rate': 1e-05, 'completions/mean_length': 106.95, 'completions/clipped_ratio': 0.0, 'reward': 0.91946, 'reward_std': 0.12886, 'frac_reward_zero_std': 0.85}
+/pytorch/aten/src/ATen/native/cuda/TensorCompare.cu:109: _assert_async_cuda_kernel: block: [0,0,0], thread: [0,0,0] Assertion `probability tensor contains either `inf`, `nan` or element < 0` failed.
+(library stack trace left out)
+torch.AcceleratorError: CUDA error: device-side assert triggered

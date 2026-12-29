@@ -1,0 +1,11 @@
+data/
+tasks/
+runs/
+results/*.json
+results/*.jsonl
+dryrun_out/
+hf_cache/
+env/
+.venv/
+__pycache__/
+.DS_Store
